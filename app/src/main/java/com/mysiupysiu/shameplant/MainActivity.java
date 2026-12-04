@@ -2,13 +2,14 @@ package com.mysiupysiu.shameplant;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.widget.LinearLayout;
+
+import com.mysiupysiu.shameplant.layouts.MainLayout;
 
 public class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(new LinearLayout(this));
+        setContentView(new MainLayout(this));
     }
 }
