@@ -5,6 +5,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.animation.ValueAnimator;
+import android.content.Intent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +34,7 @@ public class MainLayout extends LinearLayout {
         scanButton.setText("Scan NFC");
         scanButton.setTextColor(Color.WHITE);
         scanButton.setPadding(dp(20), dp(20), dp(20), dp(20));
+        scanButton.setOnClickListener(view -> context.startActivity(new Intent(context, com.mysiupysiu.shameplant.ScanActivity.class)));
 
         Button savedButton = new Button(this.context);
         savedButton.setText("Saved tags");
