@@ -40,6 +40,7 @@ public class MainLayout extends LinearLayout {
         savedButton.setText("Saved tags");
         savedButton.setTextColor(Color.WHITE);
         savedButton.setPadding(dp(20), dp(20), dp(20), dp(20));
+        savedButton.setOnClickListener(view -> context.startActivity(new Intent(context, com.mysiupysiu.shameplant.SavedTagsActivity.class)));
 
         addColorTransition(scanButton);
         addColorTransition(savedButton);

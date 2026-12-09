@@ -20,6 +20,18 @@ public final class SavedTagStore {
         preferences(context).edit().putString(TAG_PREFIX + id, data).apply();
     }
 
+    public static List<SavedTag> getAll(Context context) {
+        List<SavedTag> tags = new ArrayList<>();
+        Map<String, ?> values = preferences(context).getAll();
+        for (Map.Entry<String, ?> entry : values.entrySet()) {
+            if (entry.getKey().startsWith(TAG_PREFIX) && entry.getValue() instanceof String) {
+                String id = entry.getKey().substring(TAG_PREFIX.length());
+                tags.add(new SavedTag(id, (String) entry.getValue()));
+            }
+        }
+        Collections.sort(tags, (first, second) -> first.id.compareTo(second.id));
+        return tags;
+    }
 
     private static SharedPreferences preferences(Context context) {
         return context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE);
