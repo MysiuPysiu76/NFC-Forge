@@ -26,6 +26,5 @@ public class MainActivity extends Activity {
         } else {
             setContentView(new MainLayout(this));
         }
-            setContentView(new MainLayout(this));
     }
 }

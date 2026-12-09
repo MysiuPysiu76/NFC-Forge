@@ -44,17 +44,10 @@ public class SavedTagsLayout extends LinearLayout {
         LinearLayout items = new LinearLayout(context);
         items.setOrientation(LinearLayout.VERTICAL);
 
-        if (SavedTagStore.getAll(context).isEmpty()) {
-            TextView empty = new TextView(context);
-            empty.setText("No tags saved yet.");
-            empty.setTextSize(16);
-            empty.setTextColor(Color.GRAY);
-            items.addView(empty, params(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 8, 0, 0));
-        } else {
-            for (SavedTagStore.SavedTag tag : SavedTagStore.getAll(context)) {
-                items.addView(createTagCard(tag), params(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 0, 0, 12));
-            }
+        for (SavedTagStore.SavedTag tag : SavedTagStore.getAll(context)) {
+            items.addView(createTagCard(tag, items), params(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 0, 0, 12));
         }
+        showEmptyMessageIfNeeded(items);
 
         scrollView.addView(items);
         addView(scrollView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -75,7 +68,7 @@ public class SavedTagsLayout extends LinearLayout {
         addView(backButton, params(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 16, 0, 0));
     }
 
-    private View createTagCard(SavedTagStore.SavedTag tag) {
+    private View createTagCard(SavedTagStore.SavedTag tag, LinearLayout items) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(18), dp(16), dp(18), dp(16));
@@ -97,7 +90,32 @@ public class SavedTagsLayout extends LinearLayout {
         data.setTextSize(15);
         data.setTextColor(Color.GRAY);
         card.addView(data, params(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 0, 0, 0));
+
+        Button deleteButton = new Button(context);
+        deleteButton.setText("Delete");
+        deleteButton.setTextColor(Color.WHITE);
+        GradientDrawable deleteButtonBackground = new GradientDrawable();
+        deleteButtonBackground.setColor(Color.RED);
+        deleteButtonBackground.setCornerRadius(dp(32));
+        deleteButton.setBackground(deleteButtonBackground);
+        deleteButton.setOnClickListener(view -> {
+            SavedTagStore.delete(context, tag.id);
+            items.removeView(card);
+            showEmptyMessageIfNeeded(items);
+        });
+        card.addView(deleteButton, params(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 8, 0, 0));
         return card;
+    }
+
+    private void showEmptyMessageIfNeeded(LinearLayout items) {
+        if (items.getChildCount() != 0) {
+            return;
+        }
+        TextView empty = new TextView(context);
+        empty.setText("No tags saved yet.");
+        empty.setTextSize(16);
+        empty.setTextColor(Color.GRAY);
+        items.addView(empty, params(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 0, 8, 0, 0));
     }
 
     private LinearLayout.LayoutParams params(int width, int height, int left, int top, int right, int bottom) {

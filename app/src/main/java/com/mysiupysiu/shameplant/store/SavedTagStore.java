@@ -20,6 +20,10 @@ public final class SavedTagStore {
         preferences(context).edit().putString(TAG_PREFIX + id, data).apply();
     }
 
+    public static void delete(Context context, String id) {
+        preferences(context).edit().remove(TAG_PREFIX + id).apply();
+    }
+
     public static List<SavedTag> getAll(Context context) {
         List<SavedTag> tags = new ArrayList<>();
         Map<String, ?> values = preferences(context).getAll();
