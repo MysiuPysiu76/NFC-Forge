@@ -1,4 +1,4 @@
-package com.mysiupysiu.shameplant;
+package com.mysiupysiu.shameplant.activities;
 
 import android.app.Activity;
 import android.nfc.FormatException;
@@ -19,6 +19,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.mysiupysiu.shameplant.store.SavedTagStore;
 import com.mysiupysiu.shameplant.layouts.ScanLayout;
 
 import java.io.IOException;

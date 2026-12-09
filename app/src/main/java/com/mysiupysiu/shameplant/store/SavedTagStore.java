@@ -1,4 +1,4 @@
-package com.mysiupysiu.shameplant;
+package com.mysiupysiu.shameplant.store;
 
 import android.content.Context;
 import android.content.SharedPreferences;

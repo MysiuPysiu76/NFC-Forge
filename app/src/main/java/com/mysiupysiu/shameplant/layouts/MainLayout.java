@@ -13,6 +13,9 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.mysiupysiu.shameplant.activities.SavedTagsActivity;
+import com.mysiupysiu.shameplant.activities.ScanActivity;
+
 public class MainLayout extends LinearLayout {
 
     private final Context context;
@@ -34,13 +37,13 @@ public class MainLayout extends LinearLayout {
         scanButton.setText("Scan NFC");
         scanButton.setTextColor(Color.WHITE);
         scanButton.setPadding(dp(20), dp(20), dp(20), dp(20));
-        scanButton.setOnClickListener(view -> context.startActivity(new Intent(context, com.mysiupysiu.shameplant.ScanActivity.class)));
+        scanButton.setOnClickListener(view -> context.startActivity(new Intent(context, ScanActivity.class)));
 
         Button savedButton = new Button(this.context);
         savedButton.setText("Saved tags");
         savedButton.setTextColor(Color.WHITE);
         savedButton.setPadding(dp(20), dp(20), dp(20), dp(20));
-        savedButton.setOnClickListener(view -> context.startActivity(new Intent(context, com.mysiupysiu.shameplant.SavedTagsActivity.class)));
+        savedButton.setOnClickListener(view -> context.startActivity(new Intent(context, SavedTagsActivity.class)));
 
         addColorTransition(scanButton);
         addColorTransition(savedButton);

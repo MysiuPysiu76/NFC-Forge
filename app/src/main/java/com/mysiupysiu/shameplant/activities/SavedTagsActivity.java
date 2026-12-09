@@ -1,4 +1,4 @@
-package com.mysiupysiu.shameplant;
+package com.mysiupysiu.shameplant.activities;
 
 import android.app.Activity;
 import android.os.Bundle;

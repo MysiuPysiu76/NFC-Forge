@@ -14,15 +14,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.NFCForge" >
 
-        <activity android:name=".MainActivity" android:exported="true">
+        <activity android:name=".activities.MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <activity android:name=".ScanActivity" android:exported="false" />
-        <activity android:name=".SavedTagsActivity" android:exported="false" />
+        <activity android:name=".activities.ScanActivity" android:exported="false" />
+        <activity android:name=".activities.SavedTagsActivity" android:exported="false" />
     </application>
 
 </manifest>
